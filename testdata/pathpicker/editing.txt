@@ -1,0 +1,61 @@
+-- fs --
+work/one.txt
+work/three.txt
+-- script --
+start /work
+size 40 5
+note the path edits as a shell's line does; a letter typed shows where the cursor is
+type abc
+press left
+type 1
+state filter ab1c
+press ctrl+b ctrl+b
+type 2
+press right
+type 3
+state filter a2b31c
+press ctrl+f
+type 4
+state filter a2b314c
+snapshot middle
+note to either end: Home and End move through the rows here
+press ctrl+a
+type ^
+press ctrl+e
+type $
+state filter ^a2b314c$
+note by words
+press ctrl+u
+type "one two  three"
+press ctrl+left
+type [
+press alt+b alt+b
+type ]
+state filter "one ]two  [three"
+press ctrl+right
+type {
+press alt+right alt+f
+type }
+state filter "one ]two{  [three}"
+note deleting letters and words
+press ctrl+u
+type "one two three four"
+press backspace ctrl+h
+state filter "one two three fo"
+press ctrl+w
+state filter "one two three "
+press alt+backspace
+state filter "one two "
+press ctrl+a delete ctrl+d
+state filter "e two "
+press alt+d
+state filter " two "
+press ctrl+delete
+state filter " "
+note deleting to the end; Ctrl+U clears the whole path here
+press ctrl+u
+type abcdef
+press left left left ctrl+k
+state filter abc
+press left ctrl+u
+state filter ""

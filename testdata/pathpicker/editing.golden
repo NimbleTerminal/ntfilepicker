@@ -1,0 +1,14 @@
+# the path edits as a shell's line does; a letter typed shows where the cursor is
+
+=== middle (40x5)
+> a2b314c
+  No matching files.
+
+# to either end: Home and End move through the rows here
+
+# by words
+
+# deleting letters and words
+
+# deleting to the end; Ctrl+U clears the whole path here
+

@@ -1,0 +1,89 @@
+-- fs --
+home/u/one.txt
+home/u/three.txt
+-- script --
+start /home/u
+size 50 8
+note the filter edits as a shell's line does; a letter typed shows where the cursor is
+type abc
+press left
+type 1
+state filter ab1c
+press ctrl+b ctrl+b
+type 2
+state filter a2b1c
+note → moves the cursor too, while it is not at the end
+press right
+type 3
+state filter a2b31c
+snapshot middle
+note to either end of the line
+press ctrl+e ctrl+u
+type abc
+press home
+type ^
+press end
+type $
+state filter ^abc$
+press ctrl+a
+type <
+press ctrl+e
+type >
+state filter <^abc$>
+note by words
+press ctrl+e ctrl+u
+type "one two  three"
+press ctrl+left
+type [
+state filter "one two  [three"
+press alt+b alt+b
+type ]
+state filter "one ]two  [three"
+press ctrl+right
+type {
+state filter "one ]two{  [three"
+press alt+f
+type }
+state filter "one ]two{  [three}"
+note deleting letters
+press ctrl+e ctrl+u
+type abcdef
+press backspace
+state filter abcde
+press ctrl+h shift+backspace
+state filter abc
+press home delete
+state filter bc
+press ctrl+d
+state filter c
+note deleting words
+press ctrl+e ctrl+u
+type "one two three four five six"
+press ctrl+w
+state filter "one two three four five "
+press alt+backspace
+state filter "one two three four "
+press ctrl+backspace
+state filter "one two three "
+press ctrl+a alt+d
+state filter " two three "
+press alt+delete
+state filter " three "
+press ctrl+delete
+state filter " "
+note deleting to either end
+press ctrl+e ctrl+u
+type abcdef
+press left left left ctrl+k
+state filter abc
+press left ctrl+u
+state filter c
+press end
+note ctrl+v pastes nothing: a paste comes from the terminal
+press ctrl+v
+state filter c
+note a word at the start of the line goes, and the space before it too
+press ctrl+e ctrl+u
+type " ab"
+press ctrl+w
+state filter ""

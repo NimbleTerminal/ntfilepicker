@@ -1,0 +1,28 @@
+# the filter edits as a shell's line does; a letter typed shows where the cursor is
+
+# → moves the cursor too, while it is not at the end
+
+=== middle (50x8)
+ / › home › u
+  Filter: a2b31c
+  No matching files.
+
+
+
+
+ 0 rows · list
+
+# to either end of the line
+
+# by words
+
+# deleting letters
+
+# deleting words
+
+# deleting to either end
+
+# ctrl+v pastes nothing: a paste comes from the terminal
+
+# a word at the start of the line goes, and the space before it too
+
