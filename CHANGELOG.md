@@ -1,5 +1,18 @@
 # `ntfilepicker` CHANGELOG
 
+## Unreleased
+
+* Update to `nimbleterminal.dev/booba` v0.14.0 and upstream Bubble Tea v2.3.0,
+  which builds for js/wasm: the WASM demo no longer needs the Bubble Tea fork.
+* Remove `wasm.work`. The browser demo is a plain js/wasm build of the examples
+  module; the `atotto/clipboard` fork it still needs is a `replace` in
+  `examples/go.mod`.
+* Deploy only the `ntwebterm/` runtime, not booba's legacy `ghostty-web/` alias,
+  and link ntwebterm's license notices from the site footer.
+* Refresh Go dependencies in both modules, including bubbles v2.2.2, lipgloss
+  v2.1.1 and x/ansi v0.12.0, and regenerate dependency notices; update
+  govulncheck to v1.11.0 and GitHub Actions to Go 1.27.5.
+
 ## v0.2.1 (2026-11-04)
 
 * Migrate the demo and asset tool to `nimbleterminal.dev/booba` v0.12.1

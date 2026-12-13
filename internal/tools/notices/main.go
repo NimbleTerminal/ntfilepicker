@@ -38,7 +38,7 @@ func run() error {
 		pkgs []string
 	}{
 		{"examples", []string{"GOWORK=off"}, []string{"./demo", "./pick"}},
-		{"examples", []string{"GOOS=js", "GOARCH=wasm", "GOWORK=" + mustWorkspace()}, []string{"./demo"}},
+		{"examples", []string{"GOWORK=off", "GOOS=js", "GOARCH=wasm"}, []string{"./demo"}},
 	} {
 		// Credit versioned forks separately; local replacements keep their module name.
 		args := append([]string{"list", "-deps", "-f", `{{with .Module}}{{$m := .}}{{with .Replace}}{{if .Version}}{{$m = .}}{{end}}{{end}}{{with $m}}{{.Path}}	{{.Version}}	{{.Dir}}{{end}}{{end}}`}, build.pkgs...)
@@ -138,12 +138,4 @@ func section(b *bytes.Buffer, title, note string, text []byte) {
 	b.WriteString("```\n")
 	b.Write(bytes.TrimRight(text, "\n"))
 	b.WriteString("\n```\n\n")
-}
-
-func mustWorkspace() string {
-	p, err := filepath.Abs("wasm.work")
-	if err != nil {
-		panic(err)
-	}
-	return p
 }

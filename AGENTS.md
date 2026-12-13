@@ -23,7 +23,8 @@ DEVELOP.md is for working on it; keep them, this file and CHANGELOG consistent.
   booba (`nimbleterminal.dev/booba`) action-bar wrapper.
   `demo -widget path` is the compact widget's web demo (`?widget=path`).
 - `web`: the demo page (`index.html`, `site.css`, `site.js` tracked; the rest
-  generated). `wasm.work`: Bubble Tea/clipboard forks for WASM only.
+  generated). `examples/go.mod` replaces `atotto/clipboard` with a fork that
+  builds for js/wasm; Bubble Tea is upstream everywhere.
 - `scripts`: the site check and the Node smoke test of the WASM demo.
 - `internal/tools/notices`: `THIRD_PARTY_NOTICES.md` for both builds.
 - `testdata/scripts`: the scripts and their `.golden` screens.

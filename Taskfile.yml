@@ -168,7 +168,6 @@ tasks:
   build-wasm:
     desc: 'Build the browser demo into web/demos/'
     env:
-      GOWORK: '{{.ROOT_DIR}}/wasm.work'
       GOOS: js
       GOARCH: wasm
       CGO_ENABLED: '0'
@@ -181,6 +180,9 @@ tasks:
     cmds:
       - task: build-wasm
       - go -C examples tool booba-assets --no-index ../web/
+      # booba-assets also writes ghostty-web/, an alias for sites built before
+      # ntwebterm; this site loads ntwebterm/ only.
+      - rm -rf web/ghostty-web
       - cp LICENSE.txt web/LICENSE
       - cp THIRD_PARTY_NOTICES.md web/
 
@@ -225,14 +227,14 @@ tasks:
   vuln:
     desc: 'Scan dependencies for known vulnerabilities (requires network)'
     vars:
-      GOVULNCHECK_VERSION: v1.9.0
+      GOVULNCHECK_VERSION: v1.11.0
     cmds:
       # Build a host executable first: setting GOOS=js during go install
       # would build the scanner itself for WASM instead of scanning WASM code.
       - GOWORK=off GOOS= GOARCH= GOBIN="$PWD/.task/bin" go install golang.org/x/vuln/cmd/govulncheck@{{.GOVULNCHECK_VERSION}}
       - GOWORK=off .task/bin/govulncheck -test ./...
       - cd examples && GOWORK=off ../.task/bin/govulncheck -test ./...
-      - GOWORK="$PWD/wasm.work" GOOS=js GOARCH=wasm .task/bin/govulncheck ./examples/...
+      - cd examples && GOWORK=off GOOS=js GOARCH=wasm ../.task/bin/govulncheck ./demo
 
   ci:
     desc: 'Check formatting, dependencies, tests, builds, and known vulnerabilities'

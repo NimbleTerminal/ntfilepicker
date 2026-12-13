@@ -116,9 +116,12 @@ task serve-wasm-site          # http://localhost:8000/ntfilepicker/
 task check-site               # the site's assets, and the demo driven under Node
 ```
 
-The browser build uses `wasm.work`, which adds Bubble Tea and clipboard forks
-that build for js/wasm; native builds use upstream. `web/index.html`,
-`site.css` and `site.js` are tracked; the rest of `web/` is generated. The
+The browser build is a plain `GOOS=js GOARCH=wasm` build of the examples
+module: Bubble Tea supports js/wasm upstream. One fork remains, of
+`atotto/clipboard` (which `bubbles/textinput` imports), replaced in
+`examples/go.mod`; its native code is upstream's. `web/index.html`, `site.css`
+and `site.js` are tracked; the rest of `web/` is generated, less the legacy
+`ghostty-web/` alias that `booba-assets` writes and the site does not load. The
 Pages workflow runs `task ci` and publishes `web/`.
 `scripts/smoke-demo.mjs` drives the real WASM binary through the booba bridge:
 it filters, opens a folder and picks a file. `task notices` rewrites
