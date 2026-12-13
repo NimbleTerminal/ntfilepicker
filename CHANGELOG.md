@@ -1,6 +1,6 @@
 # `ntfilepicker` CHANGELOG
 
-## Unreleased
+## v0.2.2 (2026-12-13)
 
 * The library builds for js/wasm with upstream modules alone. The filter edits
   with its own line editor in place of `bubbles/textinput`, whose
