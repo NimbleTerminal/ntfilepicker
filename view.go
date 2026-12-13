@@ -51,8 +51,8 @@ func (m Model) View() string {
 // filterView draws the line that is typed on: the prompt, the text with its
 // cursor, and dim after it what Tab would add.
 func (m Model) filterView() string {
-	value := []rune(m.input.Value())
-	pos := min(m.input.Position(), len(value))
+	value := []rune(m.input.String())
+	pos := min(m.input.pos, len(value))
 	room := m.width - ansi.StringWidth(m.prompt) - 1
 	var before, at, after string
 	before = string(value[:pos])

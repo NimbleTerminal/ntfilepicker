@@ -24,5 +24,5 @@
 
 # ctrl+v pastes nothing: a paste comes from the terminal
 
-# a word at the start of the line goes, and the space before it too
+# a word at the start of the line goes, the space before it stays
 

@@ -114,8 +114,7 @@ func (p PathPicker) FilterValue() string { return p.core.FilterValue() }
 
 // SetFilter sets an unquoted path and reads the directory it names.
 func (p *PathPicker) SetFilter(s string) tea.Cmd {
-	p.core.input.SetValue(s)
-	p.core.input.CursorEnd()
+	p.core.input.set(s)
 	return p.edited()
 }
 
@@ -228,7 +227,7 @@ func (p PathPicker) Update(msg tea.Msg) (PathPicker, tea.Cmd) {
 			m.moved = true
 		default:
 			before := p.FilterValue()
-			m.input, _ = m.input.Update(msg)
+			m.input.edit(msg)
 			if p.FilterValue() != before {
 				cmd := p.edited()
 				return p, cmd
@@ -236,7 +235,7 @@ func (p PathPicker) Update(msg tea.Msg) (PathPicker, tea.Cmd) {
 		}
 		p.reveal()
 	case tea.PasteMsg:
-		m.input, _ = m.input.Update(msg)
+		m.input.edit(msg)
 		cmd := p.edited()
 		return p, cmd
 	}
@@ -267,7 +266,7 @@ func (p *PathPicker) choose() {
 func (p PathPicker) inputView() string {
 	m := p.core
 	value := []rune(p.FilterValue())
-	pos := min(m.input.Position(), len(value))
+	pos := min(m.input.pos, len(value))
 	before, at, after := cleanName(string(value[:pos])), " ", ""
 	if pos < len(value) {
 		at, after = cleanName(string(value[pos])), cleanName(string(value[pos+1:]))

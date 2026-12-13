@@ -2,11 +2,15 @@
 
 ## Unreleased
 
+* The library builds for js/wasm with upstream modules alone. The filter edits
+  with its own line editor in place of `bubbles/textinput`, whose
+  `atotto/clipboard` dependency has no js/wasm build; it was linked but never
+  used, as the filter took pastes only from the terminal. The editing keys are
+  unchanged, except that Ctrl+W on the first word of the filter now keeps a
+  space typed before it.
 * Update to `nimbleterminal.dev/booba` v0.14.0 and upstream Bubble Tea v2.3.0,
-  which builds for js/wasm: the WASM demo no longer needs the Bubble Tea fork.
-* Remove `wasm.work`. The browser demo is a plain js/wasm build of the examples
-  module; the `atotto/clipboard` fork it still needs is a `replace` in
-  `examples/go.mod`.
+  which builds for js/wasm. Remove `wasm.work` and its Bubble Tea and clipboard
+  forks: the browser demo is a plain js/wasm build of the examples module.
 * Deploy only the `ntwebterm/` runtime, not booba's legacy `ghostty-web/` alias,
   and link ntwebterm's license notices from the site footer.
 * Refresh Go dependencies in both modules, including bubbles v2.2.2, lipgloss

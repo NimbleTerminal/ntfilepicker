@@ -30,7 +30,6 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 )
 
@@ -145,7 +144,7 @@ type Model struct {
 	id    uint64
 	fsys  fs.ReadDirFS
 	home  string
-	input textinput.Model
+	input line
 
 	dir    string              // The folder the browsing is in.
 	lists  map[string]*listing // What was read of each folder.
@@ -196,15 +195,11 @@ var nextID atomic.Uint64
 
 // New makes a chooser in a folder of the filesystem.
 func New(fsys fs.ReadDirFS, dir string, opts ...Option) Model {
-	in := textinput.New()
-	in.Prompt = ""
-	in.Focus() // Its blink command is not wanted: the cursor is drawn here.
 	home, _ := os.UserHomeDir()
 	m := Model{
 		id:          nextID.Add(1),
 		fsys:        fsys,
 		home:        cleanAbs(home),
-		input:       in,
 		dir:         cleanAbs(dir),
 		lists:       map[string]*listing{},
 		memo:        map[string]string{},
@@ -281,12 +276,11 @@ func (m Model) Chosen() (string, bool) { return m.chosen, m.chosen != "" }
 func (m *Model) ClearChosen() { m.chosen = "" }
 
 // FilterValue is what is typed.
-func (m Model) FilterValue() string { return m.input.Value() }
+func (m Model) FilterValue() string { return m.input.String() }
 
 // SetFilter types a filter, or a path, as if it had been typed.
 func (m *Model) SetFilter(s string) tea.Cmd {
-	m.input.SetValue(s)
-	m.input.CursorEnd()
+	m.input.set(s)
 	return m.edited()
 }
 
@@ -295,7 +289,7 @@ func (m *Model) ClearFilter() tea.Cmd { return m.SetFilter("") }
 
 // GoTo browses a folder, with the filter cleared.
 func (m *Model) GoTo(dir string) tea.Cmd {
-	m.input.SetValue("")
+	m.input.set("")
 	return m.enter(cleanAbs(dir), "")
 }
 

@@ -5,7 +5,6 @@ import (
 	"io/fs"
 	"strings"
 	"unicode"
-	"unicode/utf8"
 )
 
 // cycle is Tab stepping through the names a typed beginning could be
@@ -102,7 +101,7 @@ func (m *Model) complete(dir int) tea.Cmd {
 		m.showCandidate()
 		return m.needs()
 	}
-	typed := m.input.Value()
+	typed := m.input.String()
 	c := m.completions(typed)
 	switch {
 	case len(c.names) == 0 && c.dirPart != "":
@@ -110,12 +109,10 @@ func (m *Model) complete(dir int) tea.Cmd {
 	case len(c.names) == 0:
 		return nil
 	case len(c.names) == 1:
-		m.input.SetValue(c.dirPart + c.names[0])
-		m.input.CursorEnd()
+		m.input.set(c.dirPart + c.names[0])
 		return m.edited()
 	case c.prefix && len([]rune(c.lcp)) > len([]rune(c.rest)):
-		m.input.SetValue(c.dirPart + c.lcp)
-		m.input.CursorEnd()
+		m.input.set(c.dirPart + c.lcp)
 		return m.edited()
 	}
 	m.cycle = &cycle{base: typed, names: c.names}
@@ -131,8 +128,7 @@ func (m *Model) complete(dir int) tea.Cmd {
 func (m *Model) showCandidate() {
 	dirPart, _ := split(m.cycle.base)
 	name := m.cycle.names[m.cycle.i]
-	m.input.SetValue(dirPart + name)
-	m.input.CursorEnd()
+	m.input.set(dirPart + name)
 	m.sel = strings.TrimSuffix(name, "/")
 	m.rebuild()
 }
@@ -146,10 +142,10 @@ func (m *Model) ghost() (suffix string) {
 }
 
 func (m *Model) ghostName() (name, suffix string) {
-	if m.cycle != nil || m.input.Value() == "" || !m.cursorAtEnd() {
+	if m.cycle != nil || m.input.String() == "" || !m.cursorAtEnd() {
 		return "", ""
 	}
-	c := m.completions(m.input.Value())
+	c := m.completions(m.input.String())
 	if c.rest == "" || !c.prefix {
 		return "", ""
 	}
@@ -164,9 +160,5 @@ func (m *Model) ghostName() (name, suffix string) {
 	return c.dirPart + full, string(want[len(have):])
 }
 
-// cursorAtEnd says whether the cursor is after the last letter typed. The
-// input counts its position in letters (runes), so the end is that many, not
-// the number of bytes.
-func (m Model) cursorAtEnd() bool {
-	return m.input.Position() == utf8.RuneCountInString(m.input.Value())
-}
+// cursorAtEnd says whether the cursor is after the last letter typed.
+func (m Model) cursorAtEnd() bool { return m.input.pos == len(m.input.text) }

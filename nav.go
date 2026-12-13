@@ -28,16 +28,15 @@ func (m Model) Update(msg tea.Msg) (Model, tea.Cmd) {
 		m.rebuild()
 		return m, m.needs()
 	case expandedMsg:
-		if msg.id == m.id && msg.from == m.input.Value() && msg.to != msg.from {
-			m.input.SetValue(msg.to)
-			m.input.CursorEnd()
+		if msg.id == m.id && msg.from == m.input.String() && msg.to != msg.from {
+			m.input.set(msg.to)
 			return m, m.edited()
 		}
 		return m, nil
 	case tea.KeyPressMsg:
 		return m.key(msg)
 	case tea.PasteMsg:
-		m.input, _ = m.input.Update(msg)
+		m.input.edit(msg)
 		return m, m.edited()
 	case tea.MouseClickMsg:
 		return m.click(msg)
@@ -72,7 +71,7 @@ func (m Model) key(msg tea.KeyPressMsg) (Model, tea.Cmd) {
 		}
 		m = next
 	}
-	empty := m.input.Value() == ""
+	empty := m.input.String() == ""
 	if m.cycle != nil && !key.Matches(msg, m.keys.Complete, m.keys.CompleteBack) {
 		m.cycle = nil
 		m.rebuild()
@@ -126,17 +125,16 @@ func (m Model) key(msg tea.KeyPressMsg) (Model, tea.Cmd) {
 		}
 		if m.cursorAtEnd() {
 			if name, _ := m.ghostName(); name != "" {
-				m.input.SetValue(name)
-				m.input.CursorEnd()
+				m.input.set(name)
 				return m, m.edited()
 			}
 			return m, nil
 		}
 		fallthrough
 	default:
-		before := m.input.Value()
-		m.input, _ = m.input.Update(msg)
-		if m.input.Value() != before {
+		before := m.input.String()
+		m.input.edit(msg)
+		if m.input.String() != before {
 			return m, m.edited()
 		}
 		return m, nil
@@ -199,7 +197,7 @@ func (m Model) activeInput() string {
 	if m.cycle != nil {
 		return m.cycle.base
 	}
-	return m.input.Value()
+	return m.input.String()
 }
 
 // move goes down by n rows, or up by -n.
@@ -238,12 +236,12 @@ func (m *Model) reveal() {
 
 // enter makes a folder the one browsed, the cursor on a name in it.
 func (m *Model) enter(dir, sel string) tea.Cmd {
-	if m.sel != "" && m.input.Value() == "" {
+	if m.sel != "" && m.input.String() == "" {
 		m.memo[m.dir] = m.sel
 	}
 	m.dir = dir
 	m.visit(dir)
-	m.input.SetValue("")
+	m.input.set("")
 	m.cycle, m.moved = nil, false
 	m.sel = sel
 	if sel == "" {
@@ -266,7 +264,7 @@ func (m *Model) up() tea.Cmd {
 // activate does what Enter does: goes into the folder under the cursor,
 // chooses the file, or goes to the folder that has been typed.
 func (m *Model) activate() tea.Cmd {
-	dirPart, rest := split(m.input.Value())
+	dirPart, rest := split(m.input.String())
 	if m.cycle == nil && dirPart != "" && rest == "" && !m.moved {
 		return m.enter(m.viewDir(), "") // A folder typed in full, and no row picked.
 	}

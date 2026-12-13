@@ -117,9 +117,10 @@ task check-site               # the site's assets, and the demo driven under Nod
 ```
 
 The browser build is a plain `GOOS=js GOARCH=wasm` build of the examples
-module: Bubble Tea supports js/wasm upstream. One fork remains, of
-`atotto/clipboard` (which `bubbles/textinput` imports), replaced in
-`examples/go.mod`; its native code is upstream's. `web/index.html`, `site.css`
+module, with no forks: Bubble Tea supports js/wasm upstream, and the filter
+edits with its own `line` (`line.go`) rather than `bubbles/textinput`, which
+would bring in `atotto/clipboard`, a module that does not build for js/wasm.
+Keep it out. `web/index.html`, `site.css`
 and `site.js` are tracked; the rest of `web/` is generated, less the legacy
 `ghostty-web/` alias that `booba-assets` writes and the site does not load. The
 Pages workflow runs `task ci` and publishes `web/`.

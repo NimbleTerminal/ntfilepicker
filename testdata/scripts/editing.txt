@@ -82,8 +82,8 @@ press end
 note ctrl+v pastes nothing: a paste comes from the terminal
 press ctrl+v
 state filter c
-note a word at the start of the line goes, and the space before it too
+note a word at the start of the line goes, the space before it stays
 press ctrl+e ctrl+u
 type " ab"
 press ctrl+w
-state filter ""
+state filter " "
