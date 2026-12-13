@@ -37,7 +37,7 @@ func run() error {
 		env  []string
 		pkgs []string
 	}{
-		{"examples", []string{"GOWORK=off"}, []string{"./demo", "./pick"}},
+		{"examples", []string{"GOWORK=off"}, []string{"./..."}},
 		{"examples", []string{"GOWORK=off", "GOOS=js", "GOARCH=wasm"}, []string{"./demo"}},
 	} {
 		// Credit versioned forks separately; local replacements keep their module name.

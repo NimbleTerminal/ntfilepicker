@@ -67,6 +67,9 @@ func (l *line) edit(msg tea.Msg) {
 
 func (l *line) insert(s string) {
 	add := oneLine([]rune(s))
+	if len(add) == 0 {
+		return
+	}
 	l.text = slices.Concat(l.text[:l.pos], add, l.text[l.pos:])
 	l.pos += len(add)
 }
